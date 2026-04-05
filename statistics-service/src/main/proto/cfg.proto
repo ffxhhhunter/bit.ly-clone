@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package ly.bit.clone.statistics.link.grpc;
+
+service LinkStatisticsService {
+    rpc CreateLinkVisit (CreateLinkVisitRequest) returns (EmptyResponse);
+    rpc DeleteAllLinkStatistics (DeleteAllLinkStatisticsRequest) returns (EmptyResponse);
+    rpc DeleteAllUserStatistics (DeleteAllUserStatisticsRequest) returns (EmptyResponse);
+}
+
+message CreateLinkVisitRequest {
+    string ipAddress = 1;
+    string timestamp = 2;
+}
+
+message DeleteAllLinkStatisticsRequest {
+    string linkId = 1;
+}
+
+message DeleteAllUserStatisticsRequest {
+    string userId = 1;
+}
+
+message EmptyResponse {
+}
+
+
+
+service LinkService {
+    rpc GetAllByUserId (GetAllLinksByUserIdRequest) returns (LinkListResponse) {}
+}
+
+message GetAllLinksByUserIdRequest {
+    string userId = 1;
+}
+
+message LinkListResponse {
+    repeated LinkResponse linkResponses = 1;
+}
+
+message LinkResponse {
+    string id = 1;
+    string originalLink = 2;
+    string shortedLink = 3;
+    string createdAt = 4;
+}

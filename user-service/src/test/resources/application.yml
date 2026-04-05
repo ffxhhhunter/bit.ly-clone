@@ -1,0 +1,35 @@
+spring:
+  jackson:
+    serialization:
+      fail-on-empty-beans: false
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  cloud:
+    discovery:
+      enabled: false
+
+eureka:
+  client:
+    enabled: false
+
+user-service:
+  update-credentials:
+    password-verification-attempts-limit: 5
+    email-code-verification-attempts-limit: 5
+    expires-at-hours: 1
+    expires-at-reaching-limit-hours: 24
+    schedule:
+      update-email:
+        - step: START
+        - step: VERIFY_PASSWORD
+          hooks:
+            - SEND_EMAIL_CODE
+        - step: VERIFY_EMAIL_CODE
+        - step: SET_EMAIL
+        - step: COMPLETE
+      update-password:
+        - step: VERIFY_PASSWORD

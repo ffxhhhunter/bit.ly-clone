@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package ly.bit.clone.user.grpc;
+
+service UserService {
+    rpc Register (RegisterUserRequest) returns (UserResponse) {};
+    rpc GetById (GetByIdRequest) returns (UserResponse) {};
+}
+
+message RegisterUserRequest {
+}
+
+message GetByIdRequest {
+    string userId = 1;
+}
+
+message UserResponse {
+    string id = 1;
+    bool isPremium = 2;
+    string status = 3;
+    string createdAt = 4;
+}
+
+
+
+service AuthService {
+    rpc DeleteUserCredentials (DeleteUserCredentialsRequest) returns (UserCredentialsDeletionResponse) {}
+    rpc DeleteUpdateProcesses (DeleteUpdateProcessesRequest) returns (UserUpdateProcessesDeletionResponse) {}
+}
+
+message DeleteUserCredentialsRequest {
+    string userId = 1;
+}
+
+message DeleteUpdateProcessesRequest {
+    string userId = 1;
+}
+
+message UserCredentialsDeletionResponse {
+}
+
+message UserUpdateProcessesDeletionResponse {
+}

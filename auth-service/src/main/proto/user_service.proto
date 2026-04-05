@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package ly.bit.clone.auth.grpc;
+
+service UserService {
+    rpc Register (RegisterUserRequest) returns (UserResponse) {}
+}
+
+message RegisterUserRequest {
+}
+
+message UserResponse {
+    string id = 1;
+    bool isPremium = 2;
+    string status = 3;
+    string createdAt = 4;
+}

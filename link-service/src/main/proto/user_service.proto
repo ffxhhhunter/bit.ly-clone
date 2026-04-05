@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package ly.bit.clone.link.grpc;
+
+service UserService {
+    rpc GetById (GetByIdRequest) returns (UserResponse) {}
+}
+
+message GetByIdRequest {
+    string userId = 1;
+}
+
+message UserResponse {
+    string id = 1;
+    bool isPremium = 2;
+    string status = 3;
+    string createdAt = 4;
+}

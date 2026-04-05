@@ -1,0 +1,147 @@
+services:
+  eureka-server:
+    build: ./eureka-server
+    ports:
+      - "8761:8761"
+    networks:
+      - eureka-net
+
+  api_gateway:
+    build: ./api-gateway
+    ports:
+      - "8080:8080"
+    networks:
+      - eureka-net
+    depends_on:
+      - eureka-server
+    env_file:
+      - .env
+
+  auth_service:
+    build: ./auth-service
+    ports:
+      - "8081:8081"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db_auth_service:5432/auth_service
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=root
+    networks:
+      - eureka-net
+    depends_on:
+      - "db_auth_service"
+      - eureka-server
+
+  user_service:
+    build: ./user-service
+    depends_on:
+      - "db_user_service"
+      - eureka-server
+    ports:
+      - "8082:8082"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db_user_service:5433/user_service
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=root
+    networks:
+      - eureka-net
+
+  link_service:
+    build: ./link-service
+    depends_on:
+      - "db_link_service"
+      - eureka-server
+    ports:
+      - "8083:8083"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db_link_service:5434/link_service
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=root
+    networks:
+      - eureka-net
+
+  statistics_service:
+    build: ./statistics-service
+    depends_on:
+      - "db_statistics_service"
+      - eureka-server
+    ports:
+      - "8084:8084"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db_statistics_service:5435/statistics_service
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=root
+    networks:
+      - eureka-net
+
+  logging_service:
+    build: ./logging-service
+    depends_on:
+      - "db_logging_service"
+      - eureka-server
+    ports:
+      - "8085:8085"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db_logging_service:5436/logging_service
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=root
+    networks:
+      - eureka-net
+
+  db_auth_service:
+    image: postgres:14
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: auth_service
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+    networks:
+      - eureka-net
+
+  db_user_service:
+    image: postgres:14
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: user_service
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+    networks:
+      - eureka-net
+
+  db_link_service:
+    image: postgres:14
+    ports:
+      - "5434:5432"
+    environment:
+      POSTGRES_DB: link_service
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+    networks:
+      - eureka-net
+
+  db_statistics_service:
+    image: postgres:14
+    ports:
+      - "5435:5432"
+    environment:
+      POSTGRES_DB: statistics_service
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+    networks:
+      - eureka-net
+
+  db_logging_service:
+    image: postgres:14
+    ports:
+      - "5436:5432"
+    environment:
+      POSTGRES_DB: logging_service
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+    networks:
+      - eureka-net
+
+networks:
+  eureka-net:
+    driver: bridge

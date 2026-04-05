@@ -1,0 +1,59 @@
+server:
+  port: 8081
+
+grpc:
+  client:
+    userService:
+      address: localhost:8501
+      negotiationType: plaintext
+  server:
+    port: 8500
+
+spring:
+  application:
+    name: auth-service
+  cloud:
+    discovery:
+      enabled: true
+      lower-case-service-id: true
+  datasource:
+    url: jdbc:postgresql://db_auth_service:5433/bit_ly_auth
+    username: postgres
+    password: root
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+
+auth-service:
+  security:
+    jwt-token-secret-key: secretkey
+    jwt-token-expiration: 1h
+    refresh-token-expiration: 1d
+  update-credentials:
+    password-verification-attempts-limit: 5
+    email-code-verification-attempts-limit: 5
+    expires-after: 1h
+    expires-after-reaching-limit: 1d
+    schedule:
+      update-email:
+        - step: START
+        - step: VERIFY_PASSWORD
+          hooks:
+            - SEND_EMAIL_CODE
+        - step: VERIFY_EMAIL_CODE
+        - step: SET_EMAIL
+        - step: COMPLETE
+      update-password:
+        - step: VERIFY_PASSWORD
